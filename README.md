@@ -1,47 +1,37 @@
-# TFT Meta Lab
+# TFT Mùa 19 · Cơ sở dữ liệu Nhạc Hội Muôn Màu
 
-Dashboard tiếng Việt để chọn bài TFT trước trận, kiểm tra cách ghép đồ và ghi kết quả sau trận. Dữ liệu PBE được giữ riêng khỏi live.
+Kho dữ liệu tiếng Việt cho mùa 19 của Đấu Trường Chân Lý. Mở từng bảng trên GitHub hoặc dùng lệnh tra cứu theo tên Việt, tên Anh hay ID.
 
-## Mở trên trình duyệt
+## Dữ liệu PBE
 
-[Dùng TFT Meta Lab trực tuyến](https://tft-meta-lab.kh-ng-gian-l-7410.chatgpt.site). Bấm **Cập nhật dữ liệu** để lấy bản mới. Nhật ký thử bài lưu trong trình duyệt đang dùng.
+Bản nhập đầu tiên dùng danh mục build **19.1.0.6045507** và thống kê đội hình lúc **21:19, 30/11/2026 (giờ Việt Nam)**. Xem thời điểm và số bản ghi của bản hiện tại trong [manifest](database/set-19/pbe/manifest.json).
 
-**Tìm bài phù hợp** dùng tướng và lõi giả định để so tối đa ba bài cùng nguồn có ít nhất 200 mẫu. Điểm khớp chiếm 60%, điểm meta chiếm 40%. Lõi anh hùng khớp theo tướng sở hữu. Lõi khác được giữ làm ngữ cảnh để thảo luận. Nút chép câu hỏi gửi kèm đúng bộ số liệu khi bạn dán vào ChatGPT.
-
-**Học xếp cờ** hiển thị chân dung tướng và sơ đồ bốn hàng. Với MetaTFT, chọn một tướng để xem ba vị trí thường gặp nhất trong dữ liệu của bài. Sơ đồ giải quyết ô trùng bằng tần suất đứng từng ô. Tỷ lệ đứng ô và top 4 toàn bài là hai thống kê riêng.
-
-## Trợ lý trên ChatGPT
-
-Dùng tiện ích TFT Meta Lab trong ChatGPT để hỏi bằng tiếng Việt. Hai công cụ chỉ đọc `study_comps` và `study_positioning` lấy số liệu từ cùng backend với web. Ví dụ “Trước trận, tôi muốn tập Ezreal và Sett ở PBE. So sánh ba bài, ghi cỡ mẫu và giải thích vị trí Ezreal”. ChatGPT diễn giải kết quả bằng mô hình của cuộc trò chuyện. Website tự xếp hạng theo công thức trên máy chủ.
-
-## Chạy trên Windows
-
-1. Cài [Node.js 22 trở lên](https://nodejs.org/).
-2. Giải nén dự án nếu tải dưới dạng ZIP. Mở Terminal trong thư mục có tệp `package.json`.
-3. Chạy `npm start` và mở [http://127.0.0.1:4173](http://127.0.0.1:4173).
-4. Bấm **Cập nhật dữ liệu** để lấy số liệu mới. Lệnh `npm run sync` tải dữ liệu tương tự từ Terminal. Không cần npm install hay API key.
-5. Chạy `npm test` để kiểm tra cách đọc dữ liệu và tính điểm.
-
-Với bản chạy cục bộ, nhật ký thử bài lưu trong trình duyệt theo nguồn, set, patch và đội hình. Trận chưa dựng được bài vẫn được tính để bạn so sánh tỷ lệ hoàn thành bài với tỷ lệ top 4.
-
-## Dữ liệu
-
-| Nguồn | Phạm vi |
+| Bảng | Dữ liệu |
 | --- | --- |
-| [MetaTFT](https://www.metatft.com/comps) | Nhóm đội hình PBE và Ranked live. Xác định hạng trung bình, top 4 và top 1 từ số lượt theo tám thứ hạng. Dùng thống kê bộ đồ riêng của MetaTFT khi có từ 30 quan sát. |
-| [tactics.tools](https://tactics.tools/team-compositions/latest) | Phần bảng Ranked công khai được máy chủ trả về. Dashboard giữ nguyên cỡ mẫu và bộ lọc của bảng. Thành phần đội hình và nhãn đến từ cùng ảnh chụp của trang. |
-| [Riot Data Dragon](https://developer.riotgames.com/docs/tft#data-dragon) | Danh mục tên, ảnh và giá tướng, tên và ảnh trang bị, tên tộc hệ. Tự đọc manifest Riot và thử bản tiếng Việt trước. |
+| [Tướng](database/set-19/pbe/champions.json) | 94 tướng cửa hàng và 32 thực thể đặc biệt. Có giá, chỉ số, kỹ năng, tộc/hệ và điều kiện mở khóa khi nguồn cung cấp. |
+| [Tộc và hệ](database/set-19/pbe/traits.json) | 50 mục, kèm mốc kích hoạt và ID tướng. |
+| [Trang bị](database/set-19/pbe/items.json) | 159 mục trang bị và vật phẩm, kèm công thức ghép và ID Ấn. |
+| [Lõi nâng cấp](database/set-19/pbe/augments.json) | 372 bản ghi, có tên Việt và Anh, bậc, vòng xuất hiện và tộc/hệ liên quan. Biến thể dùng chung mã game có ID bản ghi riêng. |
+| [Kỳ ngộ](database/set-19/pbe/encounters.json) | 25 mục trong danh mục PBE. |
+| [Đội hình](database/set-19/pbe/compositions.json) | 60 nhóm của MetaTFT, kèm phân phối hạng 1–8, tỷ lệ top 4, hạng trung bình, tần suất và bộ đồ có đủ mẫu. |
 
-Bản đầu khởi động bằng ảnh chụp đã kiểm tra ngày 27/11/2026. Lần làm mới kế tiếp lưu vào `data/cache.json`. Nếu một nguồn bị lỗi, dashboard giữ ảnh chụp thành công gần nhất của nguồn đó và hiển thị tình trạng. Các nguồn cộng đồng cung cấp dữ liệu qua giao diện công khai của họ và có thể thay đổi định dạng. App giới hạn một lần cập nhật mỗi hai phút khi chạy trong trình duyệt.
+Tại thời điểm ghi nhận, nguồn live vẫn trả về **mùa 18**. Khi các nguồn live xác nhận mùa 19, lệnh đồng bộ sẽ ghi bảng tương ứng vào `database/set-19/live/`.
 
-Patch của MetaTFT Live được ghi theo patch Riot công bố nếu khớp set. Cửa sổ thống kê của từng nguồn có thể đi qua một hotfix. PBE hiển thị ngày lấy dữ liệu riêng do máy chủ thử nghiệm có thể thay đổi build giữa các lần đo. Có thể đặt biến môi trường `TFT_DDRAGON_VERSION` để dùng chính xác phiên bản danh mục Riot đã phát hành. Schema Unreal Set 19 có đường dẫn icon riêng. Khi danh mục Riot chưa có tên tướng PBE, app dùng bảng tên MetaTFT.
+## Tra cứu và cập nhật
 
-## Dùng số liệu để chọn bài thử
+Dùng Node.js 22 trở lên. Mỗi bảng là một tệp JSON. `descriptionTemplate` và `statsTemplate` giữ thẻ biến số của nguồn. `values` lưu giá trị bảng số mà nguồn trả về. `iconKey` là khóa ảnh của nguồn.
 
-- Bắt đầu với **Bài mạnh ít người chơi**, giữ mẫu tối thiểu 200 rồi chỉnh ngưỡng play rate theo dữ liệu bạn thấy. Play rate là số người chơi trung bình mỗi lobby tám người, tính bằng tám lần tỷ lệ lượt khớp bài trong mẫu.
-- Xem cả hạng trung bình, top 4 và top 1. Xếp hạng hiệu chỉnh kéo các mẫu bé về mốc nền để giảm ảnh hưởng của biến động. Điểm độ dễ dùng mốc roll/lên cấp, giá chủ lực và tín hiệu phụ thuộc Ấn. Đây là quy tắc của dashboard.
-- Đối chiếu đội hình tương tự ở nguồn khác khi cùng set, patch, máy chủ, có chung một tướng chủ chốt và ít nhất 55% giao nhau so với hợp hai đội hình. Chỉ số hai nhóm mẫu được hiển thị riêng.
-- Chọn mảnh đồ trong **Mảnh đồ để thử ghép**. Mỗi gợi ý ghép được tính riêng lẻ. Công thức áp dụng cho bộ đồ cơ bản, không gồm Ấn, Tạo Tác hay đồ Ánh Sáng.
-- Khi test, ghi cả trận bỏ bài, mục tiêu cấp hoặc sao của chủ lực và lý do hụt mốc. Hạng trung bình của các bàn cờ được nhận diện cuối trận không phản ánh đầy đủ số trận đã cố chơi bài.
+```bash
+npm run db:find -- champions Ezreal
+npm run db:find -- items "bua xanh"
+npm run db:find -- augments "tai xuong tri thuc"
+npm run db:find -- compositions Heartsteel
+npm run db:sync -- pbe
+npm run db:sync -- live
+```
 
-TFT Meta Lab isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.
+Các tỷ lệ trong bảng đội hình dùng số từ 0 đến 1. `playsPerLobby` là số lượt chơi bài trên mỗi lobby tám người. MetaTFT có thể dùng cửa sổ lấy mẫu khác nhau cho nhóm đội hình và bộ đồ.
+
+Danh mục và thống kê PBE đến từ MetaTFT. Lệnh nhập live đối chiếu build với thông báo Riot. Nguồn chính xác và thời điểm của từng lần nhập nằm trong `manifest.json`.
+
+[Tổng quan mùa 19 của Riot](https://teamfighttactics.leagueoflegends.com/vi-vn/news/media/tft-set-19-prismatic-tour-overview/) · [MetaTFT PBE](https://www.metatft.com/pbe-comps) · [Dashboard và trợ lý TFT Meta Lab](database/dashboard.md)

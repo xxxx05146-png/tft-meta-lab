@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "set": 19,
+  "channel": "pbe",
+  "build": "19.1.0.6045507",
+  "locale": "vi-VN",
+  "catalogGeneratedAt": "2026-11-28T00:37:04.046Z",
+  "statsUpdatedAt": "2026-11-30T14:19:48.294Z",
+  "boardsUpdatedAt": "2026-11-30T14:19:32.386Z",
+  "clusterVersion": "429",
+  "totalPlayerObservations": 3658039,
+  "counts": {
+    "champions": 126,
+    "traits": 50,
+    "items": 159,
+    "augments": 372,
+    "encounters": 25,
+    "compositions": 60,
+    "shopChampions": 94
+  },
+  "sources": {
+    "catalog": "https://data.metatft.com/lookups/TFTSet19_pbe_vi_vn.json",
+    "stats": "https://api-hc.metatft.com/tft-comps-api/comps_stats?queue=PBE",
+    "boards": "https://api-hc.metatft.com/tft-comps-api/comps_data?queue=PBE",
+    "riotPatchNotes": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/"
+  }
+}

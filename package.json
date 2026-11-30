@@ -3,6 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
-  "scripts": { "start": "node server.mjs", "sync": "node sync.mjs", "test": "node --test" }
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "sync": "node sync.mjs",
+    "test": "node --test",
+    "db:sync": "node database/sync.mjs",
+    "db:find": "node database/find.mjs"
+  }
 }
