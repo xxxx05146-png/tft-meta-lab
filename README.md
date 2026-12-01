@@ -2,6 +2,8 @@
 
 Kho dữ liệu tiếng Việt cho mùa 19 của Đấu Trường Chân Lý. Mở từng bảng trên GitHub hoặc dùng lệnh tra cứu theo tên Việt, tên Anh hay ID.
 
+[Guide def đầu game mùa 19](database/set-19/early-game.md) có bàn cấp 4–6, đồ ghép để giữ máu và đường chuyển sang các bài chính.
+
 ## Dữ liệu PBE
 
 Bản nhập đầu tiên dùng danh mục build **19.1.0.6045507** và thống kê đội hình lúc **21:19, 30/11/2026 (giờ Việt Nam)**. Xem thời điểm và số bản ghi của bản hiện tại trong [manifest](database/set-19/pbe/manifest.json).
