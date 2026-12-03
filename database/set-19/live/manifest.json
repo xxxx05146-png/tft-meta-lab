@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 2,
+  "set": 19,
+  "channel": "live",
+  "build": "19.1.0.6056524",
+  "catalogChannel": "pbe",
+  "locale": "vi-VN",
+  "live": {
+    "patch": "19.1",
+    "queue": 1100,
+    "requestedDays": 3,
+    "unitStats": {
+      "sourceUpdatedAt": "2026-12-03T00:33:54.567Z",
+      "sourceSamples": [
+        {
+          "patch": "19.1",
+          "b_patch_version": "",
+          "count": 2001496
+        }
+      ]
+    },
+    "itemStats": {
+      "sourceUpdatedAt": "2026-12-03T00:32:02.520Z",
+      "sourceSamples": [
+        {
+          "patch": "19.1",
+          "b_patch_version": "",
+          "count": 1999281
+        }
+      ]
+    },
+    "unitItems": {
+      "sourceUpdatedAt": "2026-12-03T00:33:54.231Z",
+      "sourceObservations": 1399227
+    },
+    "academy": {
+      "set": 19,
+      "guidesWithVietnamesePlaybook": 6
+    }
+  },
+  "catalogGeneratedAt": "2026-12-01T09:41:07.660Z",
+  "statsUpdatedAt": "2026-12-03T00:33:45.062Z",
+  "boardsUpdatedAt": "2026-12-03T00:32:53.343Z",
+  "clusterVersion": "429",
+  "totalPlayerObservations": 2001273,
+  "counts": {
+    "champions": 126,
+    "traits": 50,
+    "items": 159,
+    "augments": 372,
+    "encounters": 25,
+    "compositions": 60,
+    "unit-stats": 96,
+    "item-stats": 173,
+    "academy-guides": 40,
+    "shopChampions": 94
+  },
+  "sources": {
+    "catalog": "https://data.metatft.com/lookups/TFTSet19_latest_vi_vn.json",
+    "stats": "https://api-hc.metatft.com/tft-comps-api/comps_stats?queue=1100",
+    "unit-distribution": "https://api-hc.metatft.com/tft-stat-api/units_distribution?queue=1100&patch=current&days=3",
+    "item-distribution": "https://api-hc.metatft.com/tft-stat-api/items?queue=1100&patch=current&days=3",
+    "unit-items": "https://api-hc.metatft.com/tft-comps-api/unit_items_processed?queue=1100",
+    "academy-guides": "https://tftacademy.com/api/tierlist/comps?set=19",
+    "boards": "https://api-hc.metatft.com/tft-comps-api/comps_data?queue=1100",
+    "riotPatchNotes": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/"
+  }
+}

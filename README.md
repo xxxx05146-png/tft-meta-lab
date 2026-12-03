@@ -1,39 +1,32 @@
-# TFT Mùa 19 · Cơ sở dữ liệu Nhạc Hội Muôn Màu
+# TFT Meta Lab · Mùa 19 Nhạc Hội Muôn Màu
 
-Kho dữ liệu tiếng Việt cho mùa 19 của Đấu Trường Chân Lý. Mở từng bảng trên GitHub hoặc dùng lệnh tra cứu theo tên Việt, tên Anh hay ID.
+Cơ sở dữ liệu Đấu Trường Chân Lý cho mùa 19. Bản [live](database/set-19/live/manifest.json) ghi bản vá, thời điểm nguồn cập nhật và số mẫu. Bản [PBE](database/set-19/pbe/manifest.json) được lưu riêng để đối chiếu.
 
-[Guide def đầu game mùa 19](database/set-19/early-game.md) có bàn cấp 4–6, đồ ghép để giữ máu và đường chuyển sang các bài chính.
-
-## Dữ liệu PBE
-
-Bản nhập đầu tiên dùng danh mục build **19.1.0.6045507** và thống kê đội hình lúc **21:19, 30/11/2026 (giờ Việt Nam)**. Xem thời điểm và số bản ghi của bản hiện tại trong [manifest](database/set-19/pbe/manifest.json).
-
-| Bảng | Dữ liệu |
+| Bảng live | Nội dung |
 | --- | --- |
-| [Tướng](database/set-19/pbe/champions.json) | 94 tướng cửa hàng và 32 thực thể đặc biệt. Có giá, chỉ số, kỹ năng, tộc/hệ và điều kiện mở khóa khi nguồn cung cấp. |
-| [Tộc và hệ](database/set-19/pbe/traits.json) | 50 mục, kèm mốc kích hoạt và ID tướng. |
-| [Trang bị](database/set-19/pbe/items.json) | 159 mục trang bị và vật phẩm, kèm công thức ghép và ID Ấn. |
-| [Lõi nâng cấp](database/set-19/pbe/augments.json) | 372 bản ghi, có tên Việt và Anh, bậc, vòng xuất hiện và tộc/hệ liên quan. Biến thể dùng chung mã game có ID bản ghi riêng. |
-| [Kỳ ngộ](database/set-19/pbe/encounters.json) | 25 mục trong danh mục PBE. |
-| [Đội hình](database/set-19/pbe/compositions.json) | 60 nhóm của MetaTFT, kèm phân phối hạng 1–8, tỷ lệ top 4, hạng trung bình, tần suất và bộ đồ có đủ mẫu. |
+| [Đội hình](database/set-19/live/compositions.json) | Cụm MetaTFT, số mẫu, hạng 1–8, hạng trung bình, top 4, số lượt trên mỗi lobby, mốc lên cấp và bộ đồ. |
+| [Thống kê tướng](database/set-19/live/unit-stats.json) | Phân phối hạng theo số đồ đang mang, hạng trung bình, top 4 và danh sách đồ hay dùng trên tướng. |
+| [Thống kê trang bị](database/set-19/live/item-stats.json) | Số lượt ghi nhận, hạng trung bình, top 4 và tướng thường cầm mỗi món. |
+| [Đội hình TFT Academy](database/set-19/live/academy-guides.json) | Tướng cầm đồ, bàn đầu và cuối, đội hình cấp cao, gợi ý lõi và đường dẫn đến các giai đoạn trong guide gốc. |
+| [Cách triển khai tiếng Việt](database/set-19/playbooks.vi.json) | Sáu hướng vào bài với tướng cần bắt, đồ giữ hộ, điều kiện roll và đường chuyển đội hình ở giai đoạn 2–4. |
+| [Tướng](database/set-19/live/champions.json), [đồ](database/set-19/live/items.json), [lõi](database/set-19/live/augments.json) | Danh mục tiếng Việt với tộc hệ, điều kiện mở khóa, công thức và mã ảnh khi nguồn cung cấp. |
 
-Tại thời điểm ghi nhận, nguồn live vẫn trả về **mùa 18**. Khi các nguồn live xác nhận mùa 19, lệnh đồng bộ sẽ ghi bảng tương ứng vào `database/set-19/live/`.
+[Guide giữ máu đầu game](database/set-19/early-game.md) có thêm ví dụ form cấp 4–6 và cách chuyển bài.
 
-## Tra cứu và cập nhật
+## Cập nhật và tra cứu
 
-Dùng Node.js 22 trở lên. Mỗi bảng là một tệp JSON. `descriptionTemplate` và `statsTemplate` giữ thẻ biến số của nguồn. `values` lưu giá trị bảng số mà nguồn trả về. `iconKey` là khóa ảnh của nguồn.
+Cần Node.js 22 trở lên. Lệnh đồng bộ gọi nguồn tại thời điểm chạy. [GitHub Actions](.github/workflows/tft-live.yml) có lịch mỗi giờ và hỗ trợ chạy thủ công. Giờ chạy thực tế phụ thuộc GitHub, số liệu thay đổi theo nhịp cập nhật của nguồn.
 
 ```bash
-npm run db:find -- champions Ezreal
-npm run db:find -- items "bua xanh"
-npm run db:find -- augments "tai xuong tri thuc"
-npm run db:find -- compositions Heartsteel
-npm run db:sync -- pbe
 npm run db:sync -- live
+npm run db:find -- unit-stats Vayne
+npm run db:find -- item-stats "vo cuc kiem"
+npm run db:find -- academy-guides Vayne
+npm run db:find -- compositions Rock pbe
 ```
 
-Các tỷ lệ trong bảng đội hình dùng số từ 0 đến 1. `playsPerLobby` là số lượt chơi bài trên mỗi lobby tám người. MetaTFT có thể dùng cửa sổ lấy mẫu khác nhau cho nhóm đội hình và bộ đồ.
+Thống kê tướng và đồ dùng hàng chờ xếp hạng 1100, yêu cầu cửa sổ ba ngày và xác minh bản vá trả về. Danh sách đồ hay dùng và tướng thường cầm đồ lấy từ một mẫu MetaTFT riêng, có mốc giờ và mẫu riêng trong manifest. Tần suất bản sao trang bị trên mỗi lượt quan sát có thể vượt 1 khi một bàn dùng nhiều bản sao. Đội hình giữ mã cụm và số mẫu của nguồn. Guide Academy phản ánh bản biên tập của nguồn, còn lời hướng dẫn tiếng Việt được soạn riêng cho từng bài có `playbookVi`.
 
-Danh mục và thống kê PBE đến từ MetaTFT. Lệnh nhập live đối chiếu build với thông báo Riot. Nguồn chính xác và thời điểm của từng lần nhập nằm trong `manifest.json`.
+Manifest ghi `catalogChannel` để phân biệt danh mục Việt có nhãn PBE từ nguồn với thống kê xếp hạng của bản live. Có thể nối bảng tướng, đồ và hướng dẫn bằng mã game. `catalogMatch` cho biết mã thống kê có khớp danh mục hiện có hay không. Bộ đồng bộ giới hạn ở mùa 19 và báo lỗi nếu nguồn đổi mùa hoặc dữ liệu thống kê lệch bản vá.
 
-[Tổng quan mùa 19 của Riot](https://teamfighttactics.leagueoflegends.com/vi-vn/news/media/tft-set-19-prismatic-tour-overview/) · [MetaTFT PBE](https://www.metatft.com/pbe-comps) · [Dashboard và trợ lý TFT Meta Lab](database/dashboard.md)
+[MetaTFT](https://www.metatft.com/comps) · [TFT Academy](https://tftacademy.com/tierlist/comps) · [Riot patch notes](https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/)

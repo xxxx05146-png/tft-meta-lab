@@ -1,0 +1,32 @@
+{
+  "set-19-ad-juggs-vayne": {
+    "2": "Bắt Olaf, Taric, Gnar, Karthus. Gnar cầm Cuồng Đao hoặc đồ AD đánh tay, Olaf hoặc Taric cầm đồ tank theo số sao.",
+    "3": "Giữ Braum và các quân Dũng Sĩ. Nếu bàn khỏe và lên được cấp 7, kiểm tra tiến độ Vayne. Olaf 2 sao, Gnar 2 sao và Varus 1 sao là một cách gom đủ 5 cấp sao Rock/Pentakill.",
+    "4": "Lên 8 tìm Vayne 2 sao, Zac và mốc 4 Xạ Thuật Sư. Bán tướng cầm hộ khi đã có bàn thay. Nếu chưa nâng carry hoặc tank, dành vàng ổn định ở 8 trước khi cân nhắc cấp 9."
+  },
+  "set-19-jhin-flex": {
+    "2": "Bắt Nasus, Renata, Katarina và một Vệ Sĩ. Bật Cổ Điển để tích tiến độ Thresh. Có Samira 2 sao thì giao đồ AD giữ hộ Jhin.",
+    "3": "Bổ sung tuyến trước để bàn có thời gian tích Mê Hoặc. Nếu mở Thresh sớm, chuyển đồ tank sang Thresh khi đủ sức giữ bàn. Tích vàng lên 8.",
+    "4": "Nếu đủ vàng roll, lên 8 ở 4-1 hoặc 4-2. Tìm Jhin 2 sao và Thresh 2 sao, dùng Mel/Vladimir nếu mở được. Chỉ đẩy 9 tìm Smeech khi đã nâng các quân cầm đồ."
+  },
+  "set-19-hyperpop-reroll": {
+    "2": "Bắt Ziggs, Kobuko và Lulu. Khi vào bài rõ, đổi cửa hàng bốn lần trước vòng đi chợ giai đoạn 2 để mở Seraphine. Ziggs cầm Cuồng Đao, Kobuko cầm Thú Tượng nếu ghép được.",
+    "3": "Giữ cấp 5 và roll phần vàng trên 50 để nâng Ziggs, Kobuko, Lulu và Seraphine. Ưu tiên hoàn thành đồ cho Ziggs và Kobuko.",
+    "4": "Khi gần đủ các quân 3 sao, hoàn tất nâng sao rồi mua kinh nghiệm để thêm tuyến trước. Nếu đã có Teemo 2 sao, chuyển phần đồ dư phù hợp sang Teemo."
+  },
+  "set-19-ionic-spark": {
+    "2": "Bắt Elise, Yunara, Annie và Sett. Yunara cầm đồ tốc đánh giữ hộ Jinx. Cho tướng tuyến trước đã nâng sao cầm đồ tank.",
+    "3": "Thêm Ziggs nếu kích được Tốc Kích và Pháp Sư. Có kinh tế và bàn khỏe thì lên 7 sớm để mở Jinx bằng tướng Ionic Spark hoặc Hitmaker mang đủ ba đồ.",
+    "4": "Lên 8 roll Jinx và Shyvana 2 sao. Dùng Aurora giữ đồ phép trong lúc chờ Gwen. Giữ cấp 8 đến khi tuyến trước đủ cứng và carry đã nâng."
+  },
+  "set-19-beach-rock": {
+    "2": "Bắt Taric, Zoe, Renekton và Annie. Ghép Shojin hoặc Găng Bảo Thạch cho Zoe. Chuyển đồ tank cho Taric hoặc quân tuyến trước lên sao trước.",
+    "3": "Thêm Beach Pop và tank đã nâng. Nếu dư máu và vàng, cân nhắc lên cấp 7 để mở Zac. Kiểm tra điều kiện Taliyah nếu tìm được quân 5 vàng phù hợp.",
+    "4": "Roll ở cấp 8 để lên mốc 7 Beach Pop và bổ sung Yuumi nếu đã mở. Nâng các quân 4 vàng cầm đồ trước khi tích tiền lên 9 tìm Pyke."
+  },
+  "set-19-foxtrot-ahri": {
+    "2": "Bắt Lillia, Neeko và Gragas, thêm Ekko hoặc một tank đã nâng. Neeko 2 sao cầm Shojin hoặc Găng Bảo Thạch giữ hộ Ahri.",
+    "3": "Thêm Pháp Sư và tuyến trước theo quân ra. Giữ tướng cầm đồ 2 sao cho đến khi có đội hình thay đủ khỏe.",
+    "4": "Lên 8 tìm Ahri 2 sao, Leona 2 sao và Mel. Tích lên 9 để tìm Smeech nếu bàn đã ổn, giữ Viego để chuyển form sau đó."
+  }
+}

@@ -1,6 +1,7 @@
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
+import { fetchData, liveUrls, loadLiveTables } from './live-sources.mjs';
 
 const set = 'TFTSet19';
 const dataHost = 'https://data.metatft.com/lookups';
@@ -14,14 +15,9 @@ const queue = channel === 'pbe' ? 'PBE' : '1100';
 const urls = {
   catalog: `${dataHost}/${set}_${channel === 'pbe' ? 'pbe' : 'latest'}_vi_vn.json`,
   stats: `${statsHost}/comps_stats?queue=${queue}`,
+  ...(channel === 'live' ? liveUrls : {}),
   boards: `${statsHost}/comps_data?queue=${queue}`,
 };
-
-async function fetchData(url, format = 'json') {
-  const res = await fetch(url, { signal: AbortSignal.timeout(25_000) });
-  if (!res.ok) throw Error(`HTTP ${res.status} khi tải ${url}`);
-  return format === 'html' ? res.text() : res.json();
-}
 
 // A local dump allows the three network responses to be retained and checked together.
 const fixtureDir = process.env.TFT_DB_INPUT_DIR;
@@ -41,11 +37,13 @@ if (String(stats.cluster_id) !== String(boards.cluster_id) || String(stats.queue
 const build = meta.release?.match(/rls-(19\.\d+\.\d+\.\d+)/)?.[1];
 if (!build) throw Error('Chưa xác minh được build mùa 19.');
 if (channel === 'pbe' && !/\.pbe$/i.test(meta.release)) throw Error('Danh mục chưa khớp kênh PBE.');
+const catalogChannel = /pbe/i.test(meta.patch + ' ' + meta.release) ? 'pbe' : 'live';
+let live;
 if (channel === 'live') {
-  if (/pbe/i.test(meta.patch + ' ' + meta.release)) throw Error('Danh mục chưa khớp máy chủ live.');
   const patchPage = await fetchData(riotPatchUrl, 'html');
   const patch = patchPage.match(/\/news\/game-updates\/teamfight-tactics-patch-(\d+)-(\d+)[a-z]?(?=[/"\\])/i)?.slice(1).join('.');
-  if (!patch || !build.startsWith(patch + '.')) throw Error('Build live chưa khớp patch Riot công bố.');
+  if (!patch || !build.startsWith(patch + '.')) throw Error('Danh mục chưa khớp bản vá Riot công bố.');
+  live = await loadLiveTables({ load, patch, catalog });
 }
 
 const byId = (a, b) => a.id.localeCompare(b.id, 'en');
@@ -100,10 +98,12 @@ tables.compositions = stats.results.filter(row => row.cluster !== '').flatMap(ro
     averagePlace:distribution.reduce((sum,n,i)=>sum+n*(i+1),0)/count,
     topFourRate:distribution.slice(0,4).reduce((sum,n)=>sum+n,0)/count,
     firstPlaceRate:distribution[0]/count, playsPerLobby:8*count/total,
+    difficulty:details.difficulty ?? null,
     builds:(details.builds ?? []).filter(b=>b.count >= 30 && Array.isArray(b.buildName))
       .map(b=>({ champion:b.unit, items:b.buildName, count:b.count, averagePlace:b.avg })) }];
 });
 
+Object.assign(tables, live?.tables);
 for (const [table, rows] of Object.entries(tables)) {
   if (!rows.length || rows.some(row => !row.id) || new Set(rows.map(row=>row.id)).size !== rows.length) {
     throw Error(`Bảng ${table} trống hoặc có ID lỗi.`);
@@ -112,7 +112,8 @@ for (const [table, rows] of Object.entries(tables)) {
 }
 const counts = Object.fromEntries(Object.entries(tables).map(([name,rows])=>[name,rows.length]));
 const manifest = {
-  schemaVersion:1, set:19, channel, build, locale:'vi-VN',
+  schemaVersion:2, set:19, channel, build, catalogChannel, locale:'vi-VN',
+  ...(live ? { live: live.metadata } : {}),
   catalogGeneratedAt:meta.generated, statsUpdatedAt:new Date(stats.updated).toISOString(),
   boardsUpdatedAt:new Date(boards.updated).toISOString(), clusterVersion:String(stats.cluster_id),
   totalPlayerObservations:total, counts:{ ...counts, shopChampions:tables.champions.filter(u=>u.shopUnit).length },
