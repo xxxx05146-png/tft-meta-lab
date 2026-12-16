@@ -2,55 +2,55 @@
   "schemaVersion": 2,
   "set": 19,
   "channel": "live",
-  "build": "19.1.0.6056524",
+  "build": "19.2.0.6144448",
   "catalogChannel": "pbe",
   "locale": "vi-VN",
   "live": {
-    "patch": "19.1",
+    "patch": "19.2",
     "queue": 1100,
     "requestedDays": 3,
     "unitStats": {
-      "sourceUpdatedAt": "2026-12-15T01:59:37.422Z",
+      "sourceUpdatedAt": "2026-12-16T09:52:12.451Z",
       "sourceSamples": [
         {
-          "patch": "19.1",
-          "b_patch_version": "c",
-          "count": 19072914
+          "patch": "19.2",
+          "b_patch_version": "",
+          "count": 1032422
         }
       ]
     },
     "itemStats": {
-      "sourceUpdatedAt": "2026-12-15T01:59:37.689Z",
+      "sourceUpdatedAt": "2026-12-16T09:52:12.696Z",
       "sourceSamples": [
         {
-          "patch": "19.1",
-          "b_patch_version": "c",
-          "count": 18719205
+          "patch": "19.2",
+          "b_patch_version": "",
+          "count": 1032422
         }
       ]
     },
     "unitItems": {
-      "sourceUpdatedAt": "2026-12-15T01:59:37.686Z",
-      "sourceObservations": 1754376
+      "sourceUpdatedAt": "2026-12-16T09:51:27.414Z",
+      "sourceObservations": 1916656
     },
     "academy": {
       "set": 19,
-      "guidesWithVietnamesePlaybook": 6
+      "guidesWithVietnamesePlaybook": 5
     }
   },
-  "catalogGeneratedAt": "2026-12-01T09:41:07.660Z",
-  "statsUpdatedAt": "2026-12-15T01:59:36.219Z",
-  "boardsUpdatedAt": "2026-12-15T01:57:55.483Z",
-  "clusterVersion": "430",
-  "totalPlayerObservations": 43772521,
+  "catalogGeneratedAt": "2026-12-15T01:39:20.527Z",
+  "statsUpdatedAt": "2026-12-16T09:52:11.536Z",
+  "boardsUpdatedAt": "2026-12-16T09:51:22.671Z",
+  "clusterVersion": "431",
+  "totalPlayerObservations": 12150302,
   "counts": {
-    "champions": 126,
+    "champions": 125,
     "traits": 50,
     "items": 159,
-    "augments": 372,
+    "augments": 373,
     "encounters": 25,
-    "compositions": 63,
-    "unit-stats": 96,
+    "compositions": 68,
+    "unit-stats": 95,
     "item-stats": 146,
     "academy-guides": 45,
     "shopChampions": 94
