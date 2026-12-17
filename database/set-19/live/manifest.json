@@ -10,28 +10,28 @@
     "queue": 1100,
     "requestedDays": 3,
     "unitStats": {
-      "sourceUpdatedAt": "2026-12-16T19:56:46.338Z",
+      "sourceUpdatedAt": "2026-12-17T15:51:39.804Z",
       "sourceSamples": [
         {
           "patch": "19.2",
           "b_patch_version": "",
-          "count": 3876059
+          "count": 8618017
         }
       ]
     },
     "itemStats": {
-      "sourceUpdatedAt": "2026-12-16T19:56:46.422Z",
+      "sourceUpdatedAt": "2026-12-17T15:51:40.002Z",
       "sourceSamples": [
         {
           "patch": "19.2",
           "b_patch_version": "",
-          "count": 3879849
+          "count": 8618046
         }
       ]
     },
     "unitItems": {
-      "sourceUpdatedAt": "2026-12-16T19:56:46.344Z",
-      "sourceObservations": 2006192
+      "sourceUpdatedAt": "2026-12-17T15:51:39.935Z",
+      "sourceObservations": 2121352
     },
     "academy": {
       "set": 19,
@@ -39,10 +39,10 @@
     }
   },
   "catalogGeneratedAt": "2026-12-15T01:39:20.527Z",
-  "statsUpdatedAt": "2026-12-16T19:56:45.033Z",
-  "boardsUpdatedAt": "2026-12-16T19:55:05.414Z",
+  "statsUpdatedAt": "2026-12-17T15:51:39.067Z",
+  "boardsUpdatedAt": "2026-12-17T15:49:47.907Z",
   "clusterVersion": "431",
-  "totalPlayerObservations": 15215346,
+  "totalPlayerObservations": 20060685,
   "counts": {
     "champions": 125,
     "traits": 50,
@@ -52,7 +52,7 @@
     "compositions": 68,
     "unit-stats": 95,
     "item-stats": 146,
-    "academy-guides": 45,
+    "academy-guides": 46,
     "shopChampions": 94
   },
   "sources": {
