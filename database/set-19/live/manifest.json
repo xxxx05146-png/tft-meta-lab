@@ -10,39 +10,39 @@
     "queue": 1100,
     "requestedDays": 3,
     "unitStats": {
-      "sourceUpdatedAt": "2026-12-23T02:30:26.717Z",
+      "sourceUpdatedAt": "2026-12-23T10:17:37.840Z",
       "sourceSamples": [
         {
           "patch": "19.2",
           "b_patch_version": "b",
-          "count": 18032635
+          "count": 19900431
         }
       ]
     },
     "itemStats": {
-      "sourceUpdatedAt": "2026-12-23T02:30:26.988Z",
+      "sourceUpdatedAt": "2026-12-23T10:17:37.985Z",
       "sourceSamples": [
         {
           "patch": "19.2",
           "b_patch_version": "b",
-          "count": 17488802
+          "count": 17002345
         }
       ]
     },
     "unitItems": {
-      "sourceUpdatedAt": "2026-12-23T02:30:26.926Z",
-      "sourceObservations": 2977992
+      "sourceUpdatedAt": "2026-12-23T10:17:37.980Z",
+      "sourceObservations": 2981136
     },
     "academy": {
       "set": 19,
-      "guidesWithVietnamesePlaybook": 5
+      "guidesWithVietnamesePlaybook": 6
     }
   },
   "catalogGeneratedAt": "2026-12-15T01:39:20.527Z",
-  "statsUpdatedAt": "2026-12-23T02:30:25.745Z",
-  "boardsUpdatedAt": "2026-12-23T02:29:22.230Z",
+  "statsUpdatedAt": "2026-12-23T10:17:37.130Z",
+  "boardsUpdatedAt": "2026-12-23T10:17:03.414Z",
   "clusterVersion": "431",
-  "totalPlayerObservations": 40974229,
+  "totalPlayerObservations": 40988430,
   "counts": {
     "champions": 125,
     "traits": 50,
@@ -52,7 +52,7 @@
     "compositions": 68,
     "unit-stats": 94,
     "item-stats": 146,
-    "academy-guides": 49,
+    "academy-guides": 50,
     "shopChampions": 94
   },
   "sources": {
