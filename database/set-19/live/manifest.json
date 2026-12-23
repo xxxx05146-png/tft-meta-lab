@@ -10,28 +10,28 @@
     "queue": 1100,
     "requestedDays": 3,
     "unitStats": {
-      "sourceUpdatedAt": "2026-12-23T10:17:37.840Z",
+      "sourceUpdatedAt": "2026-12-23T17:55:58.574Z",
       "sourceSamples": [
         {
           "patch": "19.2",
           "b_patch_version": "b",
-          "count": 19900431
+          "count": 16043793
         }
       ]
     },
     "itemStats": {
-      "sourceUpdatedAt": "2026-12-23T10:17:37.985Z",
+      "sourceUpdatedAt": "2026-12-23T17:55:58.845Z",
       "sourceSamples": [
         {
           "patch": "19.2",
           "b_patch_version": "b",
-          "count": 17002345
+          "count": 17124844
         }
       ]
     },
     "unitItems": {
-      "sourceUpdatedAt": "2026-12-23T10:17:37.980Z",
-      "sourceObservations": 2981136
+      "sourceUpdatedAt": "2026-12-23T17:54:16.737Z",
+      "sourceObservations": 3044240
     },
     "academy": {
       "set": 19,
@@ -39,10 +39,10 @@
     }
   },
   "catalogGeneratedAt": "2026-12-15T01:39:20.527Z",
-  "statsUpdatedAt": "2026-12-23T10:17:37.130Z",
-  "boardsUpdatedAt": "2026-12-23T10:17:03.414Z",
+  "statsUpdatedAt": "2026-12-23T17:55:57.398Z",
+  "boardsUpdatedAt": "2026-12-23T17:55:39.681Z",
   "clusterVersion": "431",
-  "totalPlayerObservations": 40988430,
+  "totalPlayerObservations": 41100278,
   "counts": {
     "champions": 125,
     "traits": 50,
