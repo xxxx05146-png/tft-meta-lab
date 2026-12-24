@@ -1,6 +1,11 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict');
 const root='Thử nghiệm TFT/resources/app';
 const wanted=require('./hashes.json');
+// Undo automatic CRLF conversion on Windows before checking the shipped bytes.
+for(const file of Object.keys(wanted).filter(f=>!f.startsWith('img/'))){
+ const dest=path.join(root,file);
+ fs.writeFileSync(dest,fs.readFileSync(dest,'utf8').replace(/\r\n/g,'\n'));
+}
 const queue=Object.keys(wanted).filter(f=>f.startsWith('img/'));
 const {catalog}=require('../../data/initial.json');
 fs.mkdirSync(root+'/img',{recursive:true});
