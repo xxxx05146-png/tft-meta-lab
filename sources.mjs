@@ -137,15 +137,18 @@ export function parseMeta(stats, board, lookup, channel, catalog, livePatch) {
   };
 }
 
-async function fetchMeta(channel, catalogPromise, livePatchPromise) {
+async function fetchMeta(channel, catalogPromise, livePatchPromise, liveInput) {
   const queue = channel === 'pbe' ? 'PBE' : '1100';
   const results = await Promise.all([
-    request(`${META}/comps_stats?queue=${queue}`),
-    request(`${META}/comps_data?queue=${queue}`),
+    liveInput?.stats ?? request(`${META}/comps_stats?queue=${queue}`),
+    liveInput?.boards ?? request(`${META}/comps_data?queue=${queue}`),
     request(`${META}/latest_cluster_info?queue=${queue}`).catch(() => null),
     catalogPromise, livePatchPromise,
   ]);
   const [stats, board, lookup, catalog, patch] = results;
+  if ([stats, board].some(row => String(row.queue_id).toUpperCase() !== queue)) {
+    throw Error('MetaTFT trả về sai hàng chờ.');
+  }
   return parseMeta(stats, board, lookup, channel, catalog, patch);
 }
 
@@ -157,26 +160,33 @@ export function parseTactics(html, catalog) {
   const headings = [...html.matchAll(titlePattern)];
   const patch = html.match(/\/info\/patch-notes\/(\d+\.\d+[a-z]?)/i)?.[1] ?? null;
   const set = numberOfSet(data?.groups?.[0]?.full?.code?.match(/TFTSet\d+$/i)?.[0]);
-  if (!set || !data?.count || !headings.length || data.groups.length !== headings.length) {
+  if (!set || !data?.count || !headings.length || data.groups.some(group => !group.full?.code?.endsWith('TFTSet' + set))) {
     throw new Error('Bảng đội hình tactics.tools đã đổi cấu trúc.');
   }
   const filters = [...html.matchAll(/aria-haspopup="listbox"[^>]*>([^<]+)<\/div>/g)].map((match) => titleText(match[1]));
   const cohort = filters.filter((label) => /Ranked|Days|\+$/.test(label)).slice(0, 3).join(' · ')
     || 'Bộ lọc trang công khai';
+  // The public page can omit a group. Never shift the remaining titles by one row.
+  const aligned = headings.length === data.groups.length;
+  const ids = new Map(Object.keys(catalog?.units ?? {}).map(id => [id.toLowerCase(), id]));
+  const canonical = id => ids.get(id?.toLowerCase()) ?? id;
   const comps = data.groups.flatMap(({ full }, index) => {
     if (full.count <= 0 || !full.comps?.[0]?.units?.length) return [];
-    const units = [...new Set(full.comps[0].units)].map((id) => unit(id, {}, catalog));
-    const carries = (full.carryUnits ?? []).filter(([id]) => units.some((member) => member.id === id))
-      .slice(0, 2).map(([id]) => unit(id, {}, catalog));
-    const items = carries.flatMap(({ id }) => (full.unitItems ?? []).filter((entry) => entry.unitId === id && entry.count >= 30)
+    const units = [...new Set(full.comps[0].units.map(canonical))].map((id) => unit(id, {}, catalog));
+    const carries = (full.carryUnits ?? []).map(([id]) => canonical(id))
+      .filter(id => units.some(member => member.id === id))
+      .slice(0, 2).map(id => unit(id, {}, catalog));
+    const items = carries.flatMap(({ id }) => (full.unitItems ?? []).filter((entry) => canonical(entry.unitId) === id && entry.count >= 30)
       .sort((a, b) => b.count - a.count).slice(0, 4)
       .map((entry) => item(entry.itemId, id, catalog, entry.count, entry.place)));
     const end = headings[index + 1]?.index ?? html.indexOf('__NEXT_DATA__');
-    const headingBlock = html.slice(headings[index].index, end);
+    const headingBlock = aligned ? html.slice(headings[index].index, end) : '';
     const style = headingBlock.match(/Level [5-7] Reroll|Fast Level [89]/i)?.[0] || '';
     const emblem = full.countNoSpat === 0 ? 'Kiểm tra biến thể có Ấn ở nguồn' : null;
     return [{
-      id: full.code, name: titleText(headings[index][1]), units, carries, items, builds: [],
+      id: full.code, name: aligned ? titleText(headings[index][1])
+        : (carries.length ? carries : units.slice(0, 2)).map(u => u.name).join(' & '),
+      units, carries, items, builds: [],
       count: full.count, place: full.place, top4: full.top4 / full.count, win: full.win / full.count,
       playRate: 8 * full.count / data.count, distribution: full.placementDistribution,
       ...approach(style, carries, emblem),
@@ -198,7 +208,28 @@ async function fetchLivePatch() {
   return html.match(/\/news\/game-updates\/teamfight-tactics-patch-(\d+)-(\d+)([a-z]?)(?=[/"\\])/i)?.slice(1).map((part, i) => i === 1 ? `.${part}` : part).join('') ?? null;
 }
 
-export async function collect(previous = {}, { dragonVersion } = {}) {
+// Prefer source timestamps over the time of the last (possibly failed) sync.
+export function mergeSnapshots(seed, cached) {
+  const byId = new Map(seed.datasets.map(ds => [ds.id, ds]));
+  const status = { ...seed.status };
+  const newer = Date.parse(cached?.attemptedAt) >= Date.parse(seed.attemptedAt);
+  for (const ds of cached?.datasets ?? []) {
+    const current = byId.get(ds.id);
+    if (!ds.comps?.length || ds.set < (current?.set ?? seed.datasets[0]?.set)) continue;
+    if (current && ds.set === current.set) {
+      const delta = (Date.parse(ds.asOf) || 0) - (Date.parse(current.asOf) || 0);
+      if (delta < 0 || (delta === 0 && !newer)) continue;
+    }
+    byId.set(ds.id, ds);
+    status[ds.id] = cached.status?.[ds.id] ?? { state: 'ok' };
+  }
+  if (newer && cached.status?.riot) status.riot = cached.status.riot;
+  const datasets = [...byId.values()].sort((a,b) => Number(b.id === 'metatft-live') - Number(a.id === 'metatft-live'));
+  return { ...seed, datasets, status, catalog: newer && cached.catalog ? cached.catalog : seed.catalog,
+    attemptedAt: newer ? cached.attemptedAt : seed.attemptedAt };
+}
+
+export async function collect(previous = {}, { dragonVersion, liveInput } = {}) {
   const status = {};
   const catalogPromise = fetchCatalog(dragonVersion).then((catalog) => {
     status.riot = { state: 'ok' };
@@ -208,16 +239,21 @@ export async function collect(previous = {}, { dragonVersion } = {}) {
     status.riot = { state: catalog ? 'cached' : 'unavailable', reason: error.message };
     return catalog;
   });
-  const patchPromise = fetchLivePatch().catch(() => null);
+  const patchPromise = liveInput?.patch ?? fetchLivePatch().catch(() => null);
   const jobs = {
+    'metatft-live': fetchMeta('live', catalogPromise, patchPromise, liveInput),
     'metatft-pbe': fetchMeta('pbe', catalogPromise, Promise.resolve(null)),
-    'metatft-live': fetchMeta('live', catalogPromise, patchPromise),
     'tactics-live': Promise.all([request(TACTICS, 'text'), catalogPromise]).then(([html, catalog]) => parseTactics(html, catalog)),
   };
   const datasets = [];
   await Promise.all(Object.entries(jobs).map(async ([key, job]) => {
     try {
-      datasets.push(await job);
+      const ds = await job;
+      const last = previous.datasets?.find(d => d.id === key);
+      if (last && (ds.set < last.set || (ds.set === last.set && Date.parse(ds.asOf) < Date.parse(last.asOf)))) {
+        throw Error('Nguồn trả về dữ liệu cũ hơn bản lưu.');
+      }
+      datasets.push(ds);
       status[key] = { state: 'ok' };
     } catch (error) {
       const last = previous.datasets?.find(({ id }) => id === key);

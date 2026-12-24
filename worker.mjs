@@ -1,5 +1,5 @@
 import { coachRequest } from './coach.mjs';
-import { collect } from './sources.mjs';
+import { collect, mergeSnapshots } from './sources.mjs';
 import { browserAssets, seed } from './hosted-assets.mjs';
 
 const refreshInterval = 120_000;
@@ -32,7 +32,7 @@ export default {
         if (body.length > 16384) return json({error:'Yêu cầu quá dài.'},413);
         return json(await coachRequest(path, request.method, JSON.parse(body), async () => {
           const row = await env.DB.prepare('SELECT payload FROM meta_snapshot WHERE id = 1').first();
-          return row?.payload ? JSON.parse(row.payload) : seed;
+          return row?.payload ? mergeSnapshots(seed, JSON.parse(row.payload)) : seed;
         }));
       } catch (e) { return json({error:e.message},400); }
     }
@@ -46,7 +46,7 @@ export default {
     try {
       const db = env.DB;
       const stored = await db.prepare('SELECT payload FROM meta_snapshot WHERE id = 1').first();
-      const cached = stored?.payload ? JSON.parse(stored.payload) : seed;
+      const cached = stored?.payload ? mergeSnapshots(seed, JSON.parse(stored.payload)) : seed;
       if (readOnly) return json(displaySnapshot(cached));
 
       const now = Date.now();

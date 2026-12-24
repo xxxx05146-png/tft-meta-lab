@@ -24,9 +24,10 @@ jobs:
         with:
           node-version: 24
       - run: npm run db:sync -- live
+      - run: npm test
       - name: Commit refreshed tables
         run: |
-          git add database/set-19/live
+          git add database/set-19/live data/initial.json
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

@@ -4,7 +4,7 @@ const normalize = (value) => String(value ?? '').normalize('NFD').replace(/\p{Ma
 const zeroItems = Array(8).fill(0);
 
 export function study(snapshot, args) {
-  const ds = snapshot.datasets.find(d => d.id === (args.dataset || 'metatft-pbe'));
+  const ds = snapshot.datasets.find(d => d.id === (args.dataset || 'metatft-live'));
   if (!ds) throw Error('Nguồn đã chọn chưa có dữ liệu.');
   const units = [...new Map(ds.comps.flatMap(c => c.units).map(u => [u.id, u])).values()];
   const names = args.units ?? [];

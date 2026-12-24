@@ -1,19 +1,18 @@
 import { readFile, writeFile, rename } from 'node:fs/promises';
-import { collect } from './sources.mjs';
+import { collect, mergeSnapshots } from './sources.mjs';
 
 const cache = new URL('./data/cache.json', import.meta.url);
 const initial = new URL('./data/initial.json', import.meta.url);
 const temp = new URL(`./data/cache-${process.pid}.tmp`, import.meta.url);
 
 export async function readSnapshot() {
-  for (const path of [cache, initial]) {
-    try {
-      return JSON.parse(await readFile(path, 'utf8'));
-    } catch (error) {
-      if (error.code !== 'ENOENT') throw error;
-    }
+  const seed = JSON.parse(await readFile(initial, 'utf8'));
+  try {
+    return mergeSnapshots(seed, JSON.parse(await readFile(cache, 'utf8')));
+  } catch (error) {
+    if (error.code !== 'ENOENT' && !(error instanceof SyntaxError)) throw error;
+    return seed;
   }
-  return { version: 1, attemptedAt: null, datasets: [], catalog: null, status: {} };
 }
 
 let inFlight;

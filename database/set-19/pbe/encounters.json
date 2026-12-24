@@ -22,6 +22,6 @@
   {"id":"DA_19_ScoutingParty","name":"Biệt Đội Trinh Sát","nameEn":"Scouting Party","descriptionTemplate":"Nhận +1 lượt đổi Nâng Cấp trong trận này.","values":{},"tags":["Encounter.Round.Early"],"iconKey":null},
   {"id":"DA_19_ScuttleParty","name":"Tiệc Cua","nameEn":"Scuttle Party","descriptionTemplate":"Sân đấu tràn ngập cua, hạ gục chúng để nhận thêm chiến lợi phẩm!","values":{},"tags":["Encounter.Round.Early"],"iconKey":null},
   {"id":"DA_19_StimmyEncounter","name":"Đổi Nhịp","nameEn":"Beat Drop","descriptionTemplate":"Braum sẽ cho bạn 1 báu vật mạnh mẽ khi còn 40 máu người chơi.","values":{},"tags":["Encounter.Round.Early"],"iconKey":null},
-  {"id":"DA_19_SuperstarEncounter","name":"Siêu Sao","nameEn":"Superstar","descriptionTemplate":"Nhận thêm 1 bản sao của tướng khởi đầu sau mỗi 2 vòng giao tranh.","values":{},"tags":["Encounter.Round.Early"],"iconKey":null},
+  {"id":"DA_19_SuperstarEncounter","name":"Siêu Sao","nameEn":"Superstar","descriptionTemplate":"Nhận thêm 1 bản sao của tướng khởi đầu sau mỗi 3 vòng giao tranh.","values":{},"tags":["Encounter.Round.Early"],"iconKey":null},
   {"id":"DA_19_UpgradedStart","name":"Nâng Cấp Khởi Điểm","nameEn":"Upgraded Start","descriptionTemplate":"Kobuko nâng tướng khởi đầu của bạn lên 2 sao.","values":{},"tags":["Encounter.Round.Early"],"iconKey":null}
 ]

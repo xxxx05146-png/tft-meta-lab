@@ -29,10 +29,10 @@ Với bản chạy cục bộ, nhật ký thử bài lưu trong trình duyệt t
 | Nguồn | Phạm vi |
 | --- | --- |
 | [MetaTFT](https://www.metatft.com/comps) | Nhóm đội hình PBE và Ranked live. Xác định hạng trung bình, top 4 và top 1 từ số lượt theo tám thứ hạng. Dùng thống kê bộ đồ riêng của MetaTFT khi có từ 30 quan sát. |
-| [tactics.tools](https://tactics.tools/team-compositions/latest) | Phần bảng Ranked công khai được máy chủ trả về. Dashboard giữ nguyên cỡ mẫu và bộ lọc của bảng. Thành phần đội hình và nhãn đến từ cùng ảnh chụp của trang. |
+| [tactics.tools](https://tactics.tools/team-compositions/latest) | Phần bảng Ranked công khai được máy chủ trả về. Dashboard giữ nguyên cỡ mẫu và bộ lọc của bảng. Nếu số tiêu đề và số nhóm khác nhau, ứng dụng đặt tên theo chủ lực của từng nhóm và bỏ qua nhãn lên cấp trên trang. |
 | [Riot Data Dragon](https://developer.riotgames.com/docs/tft#data-dragon) | Danh mục tên, ảnh và giá tướng, tên và ảnh trang bị, tên tộc hệ. Tự đọc manifest Riot và thử bản tiếng Việt trước. |
 
-Bản đầu khởi động bằng ảnh chụp đã kiểm tra ngày 27/11/2026. Lần làm mới kế tiếp lưu vào `data/cache.json`. Nếu một nguồn bị lỗi, dashboard giữ ảnh chụp thành công gần nhất của nguồn đó và hiển thị tình trạng. Các nguồn cộng đồng cung cấp dữ liệu qua giao diện công khai của họ và có thể thay đổi định dạng. App giới hạn một lần cập nhật mỗi hai phút khi chạy trong trình duyệt.
+Ứng dụng mở MetaTFT Live theo dữ liệu đi kèm lần đồng bộ xếp hạng gần nhất. Khi có bản lưu, ứng dụng so sánh mùa và thời điểm số liệu của từng nguồn để chọn bản mới hơn. Lần làm mới kế tiếp lưu vào `data/cache.json`. Nếu một nguồn bị lỗi, dashboard giữ ảnh chụp thành công gần nhất của nguồn đó và hiển thị tình trạng. Các nguồn cộng đồng cung cấp dữ liệu qua giao diện công khai của họ và có thể thay đổi định dạng. App giới hạn một lần cập nhật mỗi hai phút khi chạy trong trình duyệt.
 
 Patch của MetaTFT Live được ghi theo patch Riot công bố nếu khớp set. Cửa sổ thống kê của từng nguồn có thể đi qua một hotfix. PBE hiển thị ngày lấy dữ liệu riêng do máy chủ thử nghiệm có thể thay đổi build giữa các lần đo. Có thể đặt biến môi trường `TFT_DDRAGON_VERSION` để dùng chính xác phiên bản danh mục Riot đã phát hành. Schema Unreal Set 19 có đường dẫn icon riêng. Khi danh mục Riot chưa có tên tướng PBE, app dùng bảng tên MetaTFT.
 

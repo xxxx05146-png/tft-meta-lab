@@ -2,6 +2,7 @@ import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { fetchData, liveUrls, loadLiveTables } from './live-sources.mjs';
+import { collect } from '../sources.mjs';
 
 const set = 'TFTSet19';
 const dataHost = 'https://data.metatft.com/lookups';
@@ -30,6 +31,9 @@ const [catalog, boards] = await Promise.all([load('catalog'),load('boards')]);
 const meta = catalog._metadata;
 if (meta?.set !== set || boards.tft_set !== set) {
   throw Error('Nguồn đang trả về mùa khác. Dữ liệu mùa 19 được giữ nguyên.');
+}
+if ([stats, boards].some(row => String(row.queue_id).toUpperCase() !== queue)) {
+  throw Error('MetaTFT trả về sai hàng chờ.');
 }
 if (String(stats.cluster_id) !== String(boards.cluster_id) || String(stats.queue_id) !== String(boards.queue_id)) {
   throw Error('Hai nguồn thống kê trả về nhóm đội hình khác nhau. Chạy lại sau.');
@@ -119,6 +123,18 @@ const manifest = {
   totalPlayerObservations:total, counts:{ ...counts, shopChampions:tables.champions.filter(u=>u.shopUnit).length },
   sources:{ ...urls, riotPatchNotes:riotPatchUrl },
 };
+// Reuse the same ranked responses so the app and the database agree exactly.
+const initial = fileURLToPath(new URL('../data/initial.json', import.meta.url));
+let snapshot;
+if (live && !fixtureDir) {
+  const previous = JSON.parse(await readFile(initial, 'utf8'));
+  snapshot = await collect(previous, { liveInput: { stats, boards, patch: live.metadata.patch } });
+  const ranked = snapshot.datasets.find(ds => ds.id === 'metatft-live');
+  if (snapshot.status['metatft-live'].state !== 'ok' || ranked.asOf !== manifest.statsUpdatedAt ||
+      ranked.total !== total || ranked.comps.length !== counts.compositions) {
+    throw Error('Dữ liệu xếp hạng của ứng dụng chưa khớp với bảng live.');
+  }
+}
 const out = join(outputRoot, channel);
 await mkdir(out,{recursive:true});
 for (const [table, rows] of Object.entries(tables)) {
@@ -130,4 +146,8 @@ for (const [table, rows] of Object.entries(tables)) {
 const file=join(out,'manifest.json');
 await writeFile(file+'.tmp',JSON.stringify(manifest,null,2)+'\n','utf8');
 await rename(file+'.tmp',file);
+if (snapshot) {
+  await writeFile(initial+'.tmp', JSON.stringify(snapshot)+'\n', 'utf8');
+  await rename(initial+'.tmp', initial);
+}
 console.log(JSON.stringify(manifest,null,2));

@@ -15,6 +15,8 @@ Cơ sở dữ liệu Đấu Trường Chân Lý cho mùa 19. Bản [live](databa
 
 ## Cập nhật và tra cứu
 
+Ứng dụng và công cụ gợi ý mặc định dùng MetaTFT Live. Lệnh đồng bộ live cập nhật cả [dữ liệu khởi động](data/initial.json) và các bảng xếp hạng từ cùng một lần lấy số liệu. Thời điểm của từng nguồn được ghi riêng. Có thể chọn PBE để đối chiếu. Các bảng trong thư mục PBE cập nhật riêng bằng `npm run db:sync -- pbe`.
+
 Cần Node.js 22 trở lên. Lệnh đồng bộ gọi nguồn tại thời điểm chạy. [GitHub Actions](.github/workflows/tft-live.yml) có lịch mỗi giờ và hỗ trợ chạy thủ công. Giờ chạy thực tế phụ thuộc GitHub, số liệu thay đổi theo nhịp cập nhật của nguồn.
 
 ```bash
