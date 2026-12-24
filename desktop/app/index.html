@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src https://raw.githubusercontent.com; object-src 'none'; base-uri 'none'">
+<title>TFT Meta Lab</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="root">
+<header><div class="logo"><svg width="34" height="34" viewBox="0 0 34 34" fill="none"><path d="M2 10L17 2l15 8-15 8z" fill="#6de6cc"/><path d="m3 16 14 8 14-8M3 23l14 8 14-8" stroke="#6de6cc" stroke-width="3"/></svg>TFT <span>Meta Lab</span></div>
+<nav><button data-tab="guide" class="active">Sổ đội hình</button><button data-tab="meta">Số liệu xếp hạng</button><button data-tab="review">Xem lại trận</button></nav>
+<div class="spacer"></div><small id="version"></small><button id="update">Cập nhật</button></header>
+<main>
+<section id="guide" class="layout">
+<aside><div class="between"><h2>Đội hình</h2><span id="count"></span></div>
+<input id="search" type="search" placeholder="Tìm tướng, bài, trang bị, lõi…">
+<div id="filters" class="row"></div>
+<details id="planner"><summary>Gợi ý 3 bài trước trận</summary><div class="row"><input id="pick" list="options" placeholder="Tướng, mảnh đồ, lõi…"><datalist id="options"></datalist><button id="add">Thêm</button></div><div class="chips" id="chosen"></div><small>Ưu tiên bài khớp nhiều lựa chọn. Mỗi mảnh tính riêng, không cộng dồn.</small></details><div id="list"></div></aside>
+<article id="detail"></article>
+</section>
+<section id="meta" hidden class="wide"><div class="between"><h1>MetaTFT · Xếp hạng</h1><span id="sample"></span></div>
+<div class="row"><input type="search" id="filterMeta" placeholder="Tên tướng hoặc bài…"><select id="order"><option value="place">Hạng trung bình</option><option value="top4">Top 4 cao</option><option value="win">Top 1 cao</option><option value="playRate">Ít người chơi</option></select><label><input type="checkbox" id="rare"> Dưới 0,2 bài/lobby và top 4 từ 50%</label></div><div id="stats"></div></section>
+<section id="review" hidden class="wide">
+<h1>Đọc đội hình sau trận</h1><p>Chọn ảnh kết quả rồi kéo một khung sát hàng chân dung của bạn, từ mép trái tướng đầu đến mép phải tướng cuối. Chỉ lấy hình vuông, bỏ hàng sao và đồ. Chọn đúng số ô.</p>
+<div class="row"><label class="btn primary">Mở ảnh kết quả<input id="file" type="file" accept="image/png,image/jpeg,image/webp" hidden></label><button id="demo">Thử với ảnh mẫu</button><label>Số ô <select id="slots"></select></label><button id="scan" disabled>Nhận diện</button><button id="reset">Xóa ảnh</button></div>
+<div id="zone"><canvas id="photo" hidden></canvas><p id="tip">Kéo ảnh vào đây hoặc nhấn Ctrl+V để dán ảnh.<br>Ảnh được xử lý tại máy và không được gửi đi.</p></div>
+<p id="notice" role="status"></p><div id="picks"></div><div id="match"></div></section>
+</main>
+<footer><label><input type="checkbox" id="keys" checked> Phím tắt toàn hệ thống</label><span id="keyState"></span><span class="spacer"></span><button data-pop="board">Bàn ghim <kbd>Alt Q</kbd></button><button data-pop="items">Trang bị <kbd>Alt W</kbd></button><button id="about">Nguồn &amp; lưu ý</button></footer>
+</div><div id="float" hidden></div>
+<dialog id="help"><h2>TFT Meta Lab · Windows</h2><p>Ghim một bài trước trận. Hai cửa sổ nổi chỉ hiển thị hướng dẫn của bài đã ghim. Kéo thanh tiêu đề để di chuyển. Khi chơi, nên dùng chế độ cửa sổ không viền.</p>
+<p>Đội hình, vị trí, gợi ý lõi và bậc bài lấy từ TFT Academy. X là nhãn riêng của nguồn. Số liệu xếp hạng MetaTFT dùng mẫu riêng và không đồng nhất với từng hướng dẫn. Phân loại AD/AP dựa trên vai trò của chủ lực. Tên và ảnh lấy từ danh mục mùa 19 và Riot Data Dragon.</p>
+<p>Nút Cập nhật lấy dữ liệu từ nhánh main của xxxx05146-png/tft-meta-lab. Ảnh đại diện, danh mục và công thức đi kèm bản ứng dụng. Ảnh kết quả chỉ dùng để đối chiếu sau trận. Kết quả nhận diện có thể sai nếu khung, hình hoặc kích thước khác mẫu.</p>
+<p>TFT Meta Lab isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p><form method="dialog"><button>Đóng</button></form></dialog>
+<div id="toast" hidden></div><script src="data.js"></script><script src="app.js"></script><script src="review.js"></script>
+</body></html>

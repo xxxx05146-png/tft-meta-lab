@@ -1,0 +1,31 @@
+name: TFT desktop on Windows x64
+on:
+  push:
+    branches: [desktop/windows-qa-20261224]
+permissions:
+  contents: read
+jobs:
+  desktop:
+    runs-on: windows-2025
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Prepare portable Windows build
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          curl.exe -fsSL --retry 3 -o electron.zip https://github.com/electron/electron/releases/download/v45.8.2/electron-v45.8.2-win32-x64.zip
+          if ((Get-FileHash electron.zip).Hash -ne '995589212d0daceb6e37e828dcc565765c343aba9bf2b7acbc4f912c8b1be3b3') { throw 'Runtime mismatch' }
+          Expand-Archive electron.zip -DestinationPath 'Thử nghiệm TFT'
+          Rename-Item 'Thử nghiệm TFT/electron.exe' 'TFT-Meta-Lab.exe'
+          Remove-Item 'Thử nghiệm TFT/resources/default_app.asar'
+          Copy-Item -Recurse desktop/app 'Thử nghiệm TFT/resources/app'
+          npm install --prefix desktop/ci --no-audit --no-fund --ignore-scripts --no-save playwright-core@1.58.2
+          node desktop/ci/prepare.cjs
+      - name: Run packaged executable repeatedly
+        run: node desktop/ci/windows.cjs
