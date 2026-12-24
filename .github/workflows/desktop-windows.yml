@@ -27,5 +27,7 @@ jobs:
           Copy-Item -Recurse desktop/app 'Thử nghiệm TFT/resources/app'
           npm install --prefix desktop/ci --no-audit --no-fund --ignore-scripts --no-save playwright-core@1.58.2
           node desktop/ci/prepare.cjs
+      - name: Open EXE without flags and verify its Windows title
+        run: ./desktop/ci/smoke.ps1
       - name: Run packaged executable repeatedly
         run: node desktop/ci/windows.cjs

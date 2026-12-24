@@ -10,3 +10,6 @@ article,.wide{padding:24px 30px 36px}.wide{max-width:1450px;margin:auto}.wide>.r
 #planner{background:#142536;border:1px solid #28465a;border-radius:8px;padding:10px;color:#a7eee1}
 summary{cursor:pointer;font-weight:600}#planner .row{margin:9px 0}#pick{flex:1;min-width:0;font-size:13px}#chosen{margin-bottom:6px}.guide small{display:block}.mini .cell strong{padding:0 2px}
 @media(max-width:1130px){#filters button{padding:6px 5px}}
+
+.metricRow{display:grid;grid-template-columns:minmax(230px,1.5fr) repeat(3,0.65fr) 0.8fr minmax(220px,1.6fr);align-items:center;gap:12px;padding:10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.metricRow .row{flex-wrap:nowrap}.metricRow:hover{background:#141e2d}.metricHead{position:sticky;top:-24px;background:var(--panel);font-size:12px;color:var(--muted);z-index:2}.metricRow .portrait{width:35px;height:35px}#syncState{max-width:220px;line-height:1.2}
+@media(max-width:1140px){header{gap:6px}nav button{font-size:13px;padding:2px 7px 0}#version{max-width:125px}footer{font-size:12px}#syncState{max-width:130px}.metricHead{top:-17px}}

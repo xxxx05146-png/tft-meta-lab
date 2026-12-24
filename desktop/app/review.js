@@ -1,7 +1,7 @@
 if(view==='main'){
  const canvas=$('photo'),ctx=canvas.getContext('2d'),pool=DATA.champions.filter(c=>c.shopUnit).sort((a,b)=>a.name.localeCompare(b.name,'vi'));
  const labels=c=>c.name+(c.name==='Akali'?(c.id.includes('KDA')?' K/DA':' True Damage'):'');
- let original, start, box, results=[], refs, generation=0;
+ let original, start, box, results=[], refs, generation=0,loadId=0;
  for(let i=1;i<=12;i++)$('slots').add(new Option(i,i,i===8,i===8));
  function clear(){generation++;results=[];$('picks').replaceChildren();$('match').replaceChildren();$('notice').textContent=''}
  function paint(){
@@ -10,7 +10,7 @@ if(view==='main'){
   ctx.strokeStyle='#65ffdb';ctx.lineWidth=Math.max(1,canvas.width/650);ctx.strokeRect(x,y,w,h);
  }
  function show(img){
-  clear();original=img;
+  clear();original?.close?.();original=img;start=null;
   let scale=Math.min(1,2400/img.width,1500/img.height);
   canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);
   box={x:0,y:0,w:canvas.width,h:canvas.height};
@@ -18,13 +18,19 @@ if(view==='main'){
  }
  async function openFile(file){
   if(!file||!['image/png','image/webp','image/jpeg'].includes(file.type)||file.size>18*1024*1024)return toast('Chọn ảnh PNG, JPG hoặc WebP tối đa 18 MB.');
-  try{show(await createImageBitmap(file))}catch{toast('Không đọc được ảnh này.')}
+  const request=++loadId;
+  try{
+   const bitmap=await createImageBitmap(file);
+   if(request!==loadId){bitmap.close();return}
+   if(bitmap.width<16||bitmap.height<16||bitmap.width*bitmap.height>36000000){bitmap.close();return toast('Dùng ảnh từ 16 × 16 đến 36 triệu điểm ảnh.')}
+   show(bitmap);
+  }catch{if(request===loadId)toast('Không đọc được ảnh này.')}
  }
- $('file').onchange=e=>{openFile(e.target.files[0]);e.target.value=''};
+ $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';await openFile(f)};
  $('zone').ondragover=e=>e.preventDefault();
  $('zone').ondrop=e=>{e.preventDefault();openFile(e.dataTransfer.files[0])};
  document.addEventListener('paste',e=>{if(!$('review').hidden&&e.clipboardData.files.length)openFile(e.clipboardData.files[0])});
- $('reset').onclick=()=>{clear();original=null;canvas.width=1;canvas.hidden=true;$('tip').hidden=false;$('scan').disabled=true};
+ $('reset').onclick=()=>{loadId++;clear();original?.close?.();original=null;start=null;canvas.width=1;canvas.hidden=true;$('tip').hidden=false;$('scan').disabled=true};
  const coords=e=>{const r=canvas.getBoundingClientRect();return [Math.round(Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*canvas.width),Math.round(Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))*canvas.height)]};
  canvas.onpointerdown=e=>{clear();start=coords(e);canvas.setPointerCapture(e.pointerId)};
  canvas.onpointermove=e=>{if(!start)return;const [x,y]=coords(e);box={x:Math.min(start[0],x),y:Math.min(start[1],y),w:Math.abs(start[0]-x),h:Math.abs(start[1]-y)};paint()};
@@ -79,11 +85,11 @@ if(view==='main'){
  }
  $('scan').onclick=scan;
  $('demo').onclick=async()=>{
-   const ids=['DA_Annie19','DA_Ashe19','DA_Lulu19','DA_Syndra19','DA_Taric19','DA_Yorick19','DA_Zac19','DA_Ziggs19'];
+   const request=++loadId;const ids=['DA_Annie19','DA_Ashe19','DA_Lulu19','DA_Syndra19','DA_Taric19','DA_Yorick19','DA_Zac19','DA_Ziggs19'];
    const demo=document.createElement('canvas');demo.width=8*69-5;demo.height=64;
    const g=demo.getContext('2d');g.fillStyle='#0e1723';g.fillRect(0,0,demo.width,64);
    (await Promise.all(ids.map(img))).forEach((im,i)=>g.drawImage(im,69*i,0,64,64));
-   $('slots').value='8';show(demo);await scan()
+   if(request!==loadId)return;$('slots').value='8';show(demo);await scan()
  };
  function present(){
   const uncertain=results.filter(r=>r.uncertain).length;

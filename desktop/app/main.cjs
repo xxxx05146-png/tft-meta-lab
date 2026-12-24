@@ -20,7 +20,7 @@ function toggle(id,open=false) {
     return;
   }
   const area=screen.getDisplayMatching(main.getBounds()).workArea;
-  const width=Math.min(420,area.width), height=Math.min(area.height-25,id==='board'?425:565);
+  const width=Math.min(420,area.width), height=Math.min(area.height-64,id==='board'?425:565);
   const panel=create({width,height,minWidth:345,minHeight:235,frame:false,alwaysOnTop:true,
     skipTaskbar:true,x:id==='board'?area.x+16:area.x+area.width-width-16,y:area.y+48},id);
   floats[id]=panel;
@@ -37,7 +37,7 @@ function shortcuts(enabled) {
 }
 if(!app.requestSingleInstanceLock()) app.quit();
 else {
-  app.on('second-instance',()=>{ if(main){main.show();main.focus()} });
+  app.on('second-instance',()=>{ if(main&&!main.isDestroyed()){if(main.isMinimized())main.restore();main.show();main.focus()} });
   app.whenReady().then(()=>{
     session.defaultSession.setPermissionRequestHandler((_wc,_perm,cb)=>cb(false));
     ipcMain.handle('keys',(ev,on)=>ev.sender===main.webContents?shortcuts(Boolean(on)):null);
@@ -46,7 +46,9 @@ else {
     ipcMain.on('refresh-panels',ev=>{
       if(ev.sender===main.webContents)for(const win of Object.values(floats))win.webContents.send('redraw');
     });
-    main=create({width:1360,height:870,minWidth:970,minHeight:640},'main');
+    const size=screen.getPrimaryDisplay().workAreaSize;
+    main=create({width:Math.min(1360,size.width),height:Math.min(870,size.height),
+      minWidth:Math.min(970,size.width),minHeight:Math.min(640,size.height)},'main');
     main.once('ready-to-show',()=>main.show());
     main.on('closed',()=>app.quit());
   });
